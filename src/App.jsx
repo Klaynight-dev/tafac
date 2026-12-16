@@ -135,6 +135,7 @@ import {
   onSessionExpired,
   preloadSchoolCertificateStatus,
   getRequestErrorKind,
+  getRequestErrorKind,
 } from './entApi'
 import { r, resolveRegister, setRegister } from './register.js'
 
@@ -1277,6 +1278,9 @@ function App() {
         sessionSource: null,
         canUseServerLaunch: false,
         error: message,
+        // The server not reached (not an answer of its own): the planning
+        // kept on the device is shown instead of the login form.
+        offline: ['network', 'timeout', 'http_5xx'].includes(getRequestErrorKind(error)),
         // The server not reached (not an answer of its own): the planning
         // kept on the device is shown instead of the login form.
         offline: ['network', 'timeout', 'http_5xx'].includes(getRequestErrorKind(error)),
