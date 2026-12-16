@@ -98,7 +98,11 @@ import MoodlePage from './components/MoodlePage'
 import { getHomeWidgets } from './dashboardWidgets'
 import { bindHistorySession, readHistoryNav, writeHistoryNav } from './appHistory'
 import { forgetShapes } from 'skullet'
+<<<<<<< HEAD
 import { clearNextClassCache, giveWidgetCachedClasses, planningResources } from './upcomingClasses'
+=======
+import { clearNextClassCache } from './upcomingClasses'
+>>>>>>> 3a642d2f064503d00bdedd7cdc16a3f0a88ea676
 import OfflinePlanning from './components/OfflinePlanning'
 import { clearOfflinePlanning, readOfflinePlanning } from './offlinePlanning'
 import { useOfflinePlanningSync } from './useOfflinePlanningSync'
@@ -135,7 +139,10 @@ import {
   onSessionExpired,
   preloadSchoolCertificateStatus,
   getRequestErrorKind,
+<<<<<<< HEAD
   getRequestErrorKind,
+=======
+>>>>>>> 3a642d2f064503d00bdedd7cdc16a3f0a88ea676
 } from './entApi'
 import { r, resolveRegister, setRegister } from './register.js'
 
@@ -173,9 +180,13 @@ function clearLegacySensitiveClientCaches() {
 // same student in again after an expiry.
 function clearSignedOutClientCaches({ ownSignOut = false } = {}) {
   clearLegacySensitiveClientCaches()
+<<<<<<< HEAD
   clearNextClassCache({ widget: ownSignOut })
   // Their BDE as last answered, with their « J'y vais » (src/bdeKept.js).
   clearKeptBde()
+=======
+  clearNextClassCache()
+>>>>>>> 3a642d2f064503d00bdedd7cdc16a3f0a88ea676
   clearOfflinePlanning()
 }
 
@@ -1281,9 +1292,12 @@ function App() {
         // The server not reached (not an answer of its own): the planning
         // kept on the device is shown instead of the login form.
         offline: ['network', 'timeout', 'http_5xx'].includes(getRequestErrorKind(error)),
+<<<<<<< HEAD
         // The server not reached (not an answer of its own): the planning
         // kept on the device is shown instead of the login form.
         offline: ['network', 'timeout', 'http_5xx'].includes(getRequestErrorKind(error)),
+=======
+>>>>>>> 3a642d2f064503d00bdedd7cdc16a3f0a88ea676
       })
       clearLegacySensitiveClientCaches()
 
@@ -3136,6 +3150,7 @@ function App() {
 
   useOfflinePlanningSync({ selection: selectedTp, user: sessionUser })
 
+<<<<<<< HEAD
   // The iOS app's first launch: its screens come with a chunk of their own,
   // waited for as the first session check is.
   const shouldHoldInitialRender = (!hasCheckedInitialSession && sessionState.checking) || iosOnboarding.holding
@@ -3144,6 +3159,9 @@ function App() {
   useEffect(() => {
     if (!shouldHoldInitialRender) showIosPage()
   }, [shouldHoldInitialRender])
+=======
+  const shouldHoldInitialRender = !hasCheckedInitialSession && sessionState.checking
+>>>>>>> 3a642d2f064503d00bdedd7cdc16a3f0a88ea676
   const isProfileSwitching = sessionState.authenticated && profileUser !== sessionState.user
   const shouldShowTpSetup = sessionState.authenticated && !selectedTp
   const shouldShowCompletionScreen = sessionState.authenticated && completionScreenState.visible && Boolean(selectedTp)
@@ -3246,6 +3264,11 @@ function App() {
     onRetry: handleOnboardingRetry,
   }
   const IosOnboarding = iosOnboarding.Screens
+
+  const offlinePlanning = sessionState.offline ? readOfflinePlanning() : null
+  if (offlinePlanning) {
+    return <OfflinePlanning planning={offlinePlanning} onRetry={refreshSession} />
+  }
 
   const offlinePlanning = sessionState.offline ? readOfflinePlanning() : null
   if (offlinePlanning) {
