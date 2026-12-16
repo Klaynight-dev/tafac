@@ -33,6 +33,7 @@ export const UNIVERSITY_CACHE_KEYS = [
   'l-ent:ade-timetable-cache',
   'l-ent:grades-cache',
   'l-ent:next-class-cache',
+  'l-ent:offline-planning',
   'l-ent:session-cache',
 ]
 
